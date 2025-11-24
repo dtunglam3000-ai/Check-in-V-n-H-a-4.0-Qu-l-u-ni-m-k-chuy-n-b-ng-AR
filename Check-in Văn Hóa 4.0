@@ -1,0 +1,246 @@
+import React, { useState } from "react";
+
+// Check-in Văn Hóa 4.0
+// Single-file React component (Tailwind CSS assumed available in the host project)
+// Default export a responsive landing page + simple interactive demo components.
+
+export default function CheckInVanHoa() {
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [showScan, setShowScan] = useState(false);
+
+  const products = [
+    {
+      id: "postcard-pasy",
+      title: "Postcard - Thác Pa Sỹ",
+      short: "Postcard AR mô phỏng thác nước và thuyết minh địa danh.",
+      tag: "Postcard",
+    },
+    {
+      id: "key-rong",
+      title: "Móc khoá - Nhà Rông",
+      short: "Móc khoá 3D kèm âm thanh cồng chiêng Tây Nguyên.",
+      tag: "Móc khoá",
+    },
+    {
+      id: "mug-ceramic",
+      title: "Ly sứ - Họa tiết địa phương",
+      short: "Ly sứ tích hợp AR kể chuyện họa tiết và lễ hội.",
+      tag: "Ly sứ",
+    },
+  ];
+
+  const openProduct = (p) => {
+    setSelectedProduct(p);
+    setShowScan(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const simulateScan = () => {
+    // Simulate AR scan preview — in real app this opens camera/AR viewer
+    setShowScan(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-slate-100 text-slate-800">
+      <header className="max-w-6xl mx-auto p-6 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-amber-400 to-rose-500 flex items-center justify-center text-white font-bold shadow-lg">CV</div>
+          <div>
+            <h1 className="text-lg font-semibold">Check-in Văn Hóa 4.0</h1>
+            <p className="text-sm text-slate-500">Quà lưu niệm kể chuyện bằng AR</p>
+          </div>
+        </div>
+        <nav className="flex gap-4 items-center">
+          <a className="text-sm hover:underline" href="#sản-phẩm">Sản phẩm</a>
+          <a className="text-sm hover:underline" href="#muc-tieu">Mục tiêu</a>
+          <a className="text-sm hover:underline" href="#ke-hoach">Kế hoạch</a>
+          <a className="text-sm bg-rose-500 text-white px-4 py-2 rounded-lg shadow hover:opacity-95" href="#contact">Liên hệ</a>
+        </nav>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-6 pb-24">
+        {/* HERO */}
+        <section className="grid lg:grid-cols-2 gap-8 items-center my-8">
+          <div>
+            <h2 className="text-4xl font-extrabold leading-tight">Mang văn hoá địa phương thành trải nghiệm số</h2>
+            <p className="mt-4 text-slate-600">Check-in Văn Hóa 4.0 kết hợp quà lưu niệm truyền thống với công nghệ AR để biến mỗi món quà thành một câu chuyện sống động — từ video 3D, âm thanh dân gian, đến bản đồ check-in thu thập huy hiệu số.</p>
+
+            <div className="mt-6 flex gap-4">
+              <a href="#sản-phẩm" className="px-5 py-3 bg-amber-500 text-white rounded-lg shadow font-medium">Xem sản phẩm</a>
+              <button onClick={() => openProduct(products[0])} className="px-5 py-3 border rounded-lg">Dùng thử AR</button>
+            </div>
+
+            <div className="mt-6 grid grid-cols-3 gap-3 text-sm text-slate-500">
+              <div>
+                <strong className="block text-rose-600">Bảo tồn văn hoá</strong>
+                <span>Gắn kết tri thức địa phương với công nghệ.</span>
+              </div>
+              <div>
+                <strong className="block text-rose-600">Cơ hội việc làm</strong>
+                <span>Hỗ trợ nghệ nhân, sinh viên thiết kế.</span>
+              </div>
+              <div>
+                <strong className="block text-rose-600">Thương hiệu tỉnh</strong>
+                <span>Quảng bá Quảng Ngãi & Kon Tum bằng quà số.</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="rounded-2xl overflow-hidden shadow-xl bg-white border p-6">
+              <img alt="Hero AR demo" src={`https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder`} className="w-full h-72 object-cover rounded-md" />
+              <div className="mt-4">
+                <h3 className="font-semibold">Ví dụ: Postcard Pa Sỹ</h3>
+                <p className="text-sm text-slate-500">Quét mã → hiện video 3D mô phỏng thác nước kèm thuyết minh.</p>
+                <div className="mt-4 flex gap-3">
+                  <button onClick={() => openProduct(products[0])} className="px-4 py-2 bg-indigo-600 text-white rounded">Mở sản phẩm</button>
+                  <button onClick={simulateScan} className="px-4 py-2 border rounded">Mô phỏng quét</button>
+                </div>
+              </div>
+            </div>
+            <div className="absolute -right-6 -bottom-6 w-40 h-40 rounded-lg bg-gradient-to-tr from-rose-200 to-amber-200 opacity-70 blur-xl" />
+          </div>
+        </section>
+
+        {/* PRODUCTS */}
+        <section id="sản-phẩm" className="my-12">
+          <h3 className="text-2xl font-bold">Sản phẩm mẫu</h3>
+          <p className="text-slate-600 mt-2">Những món quà lưu niệm vật lý kết hợp mã AR/QR, mỗi món là một câu chuyện.</p>
+
+          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {products.map((p) => (
+              <article key={p.id} className="bg-white rounded-xl shadow p-5 hover:shadow-lg transition" onClick={() => openProduct(p)}>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="font-semibold">{p.title}</h4>
+                    <p className="text-sm text-slate-500 mt-1">{p.short}</p>
+                  </div>
+                  <div className="text-xs px-2 py-1 bg-slate-100 rounded">{p.tag}</div>
+                </div>
+
+                <div className="mt-4 h-40 rounded-md bg-slate-50 flex items-center justify-center text-slate-400">Hình ảnh mẫu</div>
+
+                <div className="mt-4 flex items-center justify-between">
+                  <span className="text-sm text-slate-500">Giá mẫu: 60.000₫ - 250.000₫</span>
+                  <button onClick={() => simulateScan()} className="px-3 py-1 border rounded">Quét thử</button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Selected product details */}
+        {selectedProduct && (
+          <section className="my-12 bg-white p-6 rounded-xl shadow">
+            <div className="flex gap-6 flex-col lg:flex-row">
+              <div className="w-full lg:w-1/3 h-56 bg-slate-50 rounded-md flex items-center justify-center">Hình sản phẩm</div>
+              <div className="flex-1">
+                <h4 className="text-xl font-bold">{selectedProduct.title}</h4>
+                <p className="text-slate-600 mt-2">{selectedProduct.short}</p>
+
+                <div className="mt-6 grid grid-cols-2 gap-4">
+                  <div>
+                    <strong className="block">Tính năng AR</strong>
+                    <ul className="list-disc ml-5 text-slate-600 mt-2">
+                      <li>Hiển thị mô hình 3D/Video thuyết minh</li>
+                      <li>Hiệu ứng âm thanh truyền thống (cồng chiêng, đàn tranh)</li>
+                      <li>Bản đồ check-in và huy hiệu số</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <strong className="block">Ứng dụng</strong>
+                    <p className="text-slate-600 mt-2">Lưu niệm cho du khách, quà tặng giáo dục, bán ở làng nghề, điểm du lịch, đại lý quà lưu niệm.</p>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex gap-3">
+                  <button onClick={simulateScan} className="bg-rose-500 text-white px-4 py-2 rounded-lg">Mô phỏng quét AR</button>
+                  <a href="#contact" className="px-4 py-2 border rounded-lg">Hợp tác / Đặt hàng</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Simulated AR modal */}
+        {showScan && (
+          <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/30 p-4">
+            <div className="w-full max-w-3xl bg-white rounded-xl shadow-xl overflow-hidden">
+              <div className="p-4 flex items-start justify-between">
+                <div>
+                  <h5 className="font-bold">Mô phỏng quét AR</h5>
+                  <p className="text-sm text-slate-500">Đây là mô phỏng demo: trong ứng dụng thực tế, camera sẽ hiện mô hình 3D hoặc video.</p>
+                </div>
+                <button onClick={() => setShowScan(false)} className="text-slate-500">Đóng ✕</button>
+              </div>
+
+              <div className="p-6 border-t">
+                <div className="w-full h-64 bg-gradient-to-r from-indigo-100 to-rose-50 rounded-lg flex items-center justify-center flex-col">
+                  <div className="text-2xl font-bold">[ 3D / Video AR ]</div>
+                  <div className="text-sm text-slate-600 mt-2">Ví dụ: Mô phỏng thác Pa Sỹ đang chảy + thuyết minh bằng giọng đọc.</div>
+                </div>
+
+                <div className="mt-4 grid grid-cols-3 gap-3 text-sm">
+                  <div className="bg-slate-50 p-3 rounded">Phát video 3D</div>
+                  <div className="bg-slate-50 p-3 rounded">Phát âm thanh cồng chiêng</div>
+                  <div className="bg-slate-50 p-3 rounded">Lưu huy hiệu lên bản đồ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Goals & roadmap */}
+        <section id="muc-tieu" className="my-12">
+          <div className="grid lg:grid-cols-2 gap-8">
+            <div className="bg-white p-6 rounded-xl shadow">
+              <h4 className="font-bold text-xl">Mục tiêu dự án</h4>
+              <ul className="mt-4 list-disc ml-5 text-slate-600">
+                <li>Quảng bá hình ảnh và bản sắc văn hóa địa phương qua quà lưu niệm AR.</li>
+                <li>Tạo quà du lịch thông minh cho du khách: kỷ niệm + trải nghiệm.</li>
+                <li>Hỗ trợ nghệ nhân và sinh viên sáng tạo, tạo việc làm địa phương.</li>
+              </ul>
+            </div>
+
+            <div id="ke-hoach" className="bg-white p-6 rounded-xl shadow">
+              <h4 className="font-bold text-xl">Kế hoạch triển khai (giai đoạn)</h4>
+              <ol className="mt-4 list-decimal ml-5 text-slate-600">
+                <li>Thiết kế 5 mẫu sản phẩm lưu niệm đặc trưng.</li>
+                <li>Phát triển ứng dụng AR cơ bản: quét mã, xem video, bản đồ check-in.</li>
+                <li>Hợp tác với điểm du lịch, trường học để trưng bày, quảng bá.</li>
+                <li>Mở rộng đối tác: làng nghề, doanh nghiệp du lịch, nhà thiết kế.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* Social proof / callout */}
+        <section className="my-12">
+          <div className="bg-gradient-to-r from-rose-50 to-amber-50 p-6 rounded-xl shadow-inner">
+            <h4 className="text-lg font-bold">Tác động xã hội & kinh tế</h4>
+            <p className="text-slate-600 mt-2">Dự án hướng tới bảo tồn văn hoá, tạo việc làm cho nghệ nhân và sinh viên, đồng thời xây dựng thương hiệu du lịch thông minh cho Quảng Ngãi — Kon Tum.</p>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="my-12 bg-white p-6 rounded-xl shadow">
+          <h4 className="font-bold text-xl">Liên hệ & Hợp tác</h4>
+          <p className="text-slate-600 mt-2">Bạn là làng nghề, điểm du lịch, hay nhà thiết kế trẻ? Hợp tác để đưa văn hóa lên nền tảng số.</p>
+
+          <form className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input placeholder="Tên liên hệ" className="p-3 border rounded" />
+            <input placeholder="Email hoặc số điện thoại" className="p-3 border rounded" />
+            <textarea placeholder="Tin nhắn / Mô tả ý tưởng" className="p-3 border rounded col-span-1 sm:col-span-2 h-28" />
+            <button type="button" className="col-span-1 sm:col-span-2 bg-indigo-600 text-white px-4 py-3 rounded">Gửi liên hệ</button>
+          </form>
+
+          <div className="mt-6 text-sm text-slate-500">Hoặc: email: hello@checkinvanhoa.example • Sđt: 090-xxx-xxxx</div>
+        </section>
+
+        <footer className="mt-12 pb-12 text-center text-slate-500 text-sm">
+          © {new Date().getFullYear()} Check-in Văn Hóa 4.0 — Bản ý tưởng của bạn. Thiết kế giao diện demo bởi team nội bộ.
+        </footer>
+      </main>
+    </div>
+  );
+}
